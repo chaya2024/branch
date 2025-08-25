@@ -1,4 +1,4 @@
-# Rightly MVP - מערכת קבלת זכויות
+# Rightly MVP - Rights Claim System
 
 A comprehensive Hebrew RTL web application designed to help users navigate bureaucratic processes and claim their rights through a guided three-phase workflow.
 
@@ -67,6 +67,7 @@ Rightly is an MVP application that simplifies the complex process of claiming go
 
 2. **Frontend Setup**
    ```bash
+   cd frontend
    npm install
    ```
 
@@ -88,6 +89,7 @@ Rightly is an MVP application that simplifies the complex process of claiming go
 
 2. **Start the React frontend** (Terminal 2)
    ```bash
+   cd frontend
    npm run dev
    ```
 
@@ -100,21 +102,29 @@ Rightly is an MVP application that simplifies the complex process of claiming go
 
 ```
 rightly-mvp/
-├── src/                          # React frontend
-│   ├── components/              # React components
-│   │   ├── ui/                 # shadcn/ui components
-│   │   ├── IntakePhase.tsx     # Phase 1: Chat wizard
-│   │   ├── ActionsPhase.tsx    # Phase 2: Task management
-│   │   ├── PackagePhase.tsx    # Phase 3: Document summary
-│   │   ├── Navigation.tsx      # App navigation
-│   │   ├── TaskGraph.tsx       # Visual task dependencies
-│   │   ├── TaskCard.tsx        # Individual task interface
-│   │   └── HelpModal.tsx       # AI help system
-│   ├── hooks/                  # Custom React hooks
-│   ├── lib/                    # Utility functions
-│   ├── App.tsx                 # Main app component
-│   ├── main.tsx               # React entry point
-│   └── index.css              # Global styles with RTL support
+├── frontend/                      # React frontend
+│   ├── src/                      # React source code
+│   │   ├── components/           # React components
+│   │   │   ├── ui/              # shadcn/ui components
+│   │   │   ├── IntakePhase.tsx  # Phase 1: Chat wizard
+│   │   │   ├── ActionsPhase.tsx # Phase 2: Task management
+│   │   │   ├── PackagePhase.tsx # Phase 3: Document summary
+│   │   │   ├── Navigation.tsx   # App navigation
+│   │   │   ├── TaskGraph.tsx    # Visual task dependencies
+│   │   │   ├── TaskCard.tsx     # Individual task interface
+│   │   │   └── HelpModal.tsx    # AI help system
+│   │   ├── hooks/               # Custom React hooks
+│   │   ├── lib/                 # Utility functions
+│   │   ├── App.tsx              # Main app component
+│   │   ├── main.tsx            # React entry point
+│   │   └── index.css           # Global styles with RTL support
+│   ├── package.json            # Node.js dependencies
+│   ├── tailwind.config.js      # TailwindCSS configuration
+│   ├── vite.config.ts         # Vite configuration
+│   ├── tsconfig.json          # TypeScript configuration
+│   ├── eslint.config.js       # ESLint configuration
+│   ├── components.json        # shadcn/ui configuration
+│   └── index.html             # HTML entry point
 ├── backend/                     # Django backend
 │   ├── rightly_backend/        # Django project settings
 │   ├── api/                    # API application
@@ -124,11 +134,9 @@ rightly-mvp/
 │   │   └── admin.py           # Admin interface
 │   ├── manage.py              # Django management
 │   └── requirements.txt       # Python dependencies
-├── public/                     # Static assets
-├── package.json               # Node.js dependencies
-├── tailwind.config.js         # TailwindCSS configuration
-├── vite.config.ts            # Vite configuration
-└── README.md                 # This file
+├── tasks.csv                  # Task list for ClickUp import
+├── TODO.md                    # Development task list
+└── README.md                  # This file
 ```
 
 ## 🌐 API Endpoints
@@ -167,16 +175,22 @@ All endpoints return stubbed responses suitable for UI development and testing.
 ### Available Scripts
 
 **Frontend:**
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint
+```bash
+cd frontend
+npm run dev          # Start development server
+npm run build        # Build for production
+npm run preview      # Preview production build
+npm run lint         # Run ESLint
+```
 
 **Backend:**
-- `python manage.py runserver` - Start Django server
-- `python manage.py migrate` - Apply database migrations
-- `python manage.py test` - Run tests
-- `python manage.py collectstatic` - Collect static files
+```bash
+cd backend
+python manage.py runserver     # Start Django server
+python manage.py migrate       # Apply database migrations
+python manage.py test          # Run tests
+python manage.py collectstatic # Collect static files
+```
 
 ### Environment Configuration
 
