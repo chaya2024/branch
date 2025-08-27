@@ -11,6 +11,41 @@ class IntakeSession(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+class IntakeQuestion(models.Model):
+    """Model for storing intake questions"""
+    field = models.CharField(max_length=50, unique=True)
+    type = models.CharField(max_length=20, choices=[
+        ('number', 'מספר'),
+        ('select', 'בחירה יחידה'),
+        ('multiselect', 'בחירה מרובה'),
+        ('textarea', 'אזור טקסט')
+    ])
+    question = models.TextField()
+    placeholder = models.TextField(blank=True)
+    required = models.BooleanField(default=False)
+    order = models.IntegerField(default=0)
+    
+    class Meta:
+        ordering = ['order']
+
+class IntakeOption(models.Model):
+    """Model for storing options for select/multiselect questions"""
+    question = models.ForeignKey(IntakeQuestion, on_delete=models.CASCADE, related_name='options')
+    value = models.CharField(max_length=200)
+    order = models.IntegerField(default=0)
+    
+    class Meta:
+        ordering = ['order']
+
+class IntakeConfiguration(models.Model):
+    """Model for storing intake configuration like greeting, labels, and messages"""
+    key = models.CharField(max_length=100, unique=True)
+    value = models.JSONField()
+    
+    class Meta:
+        verbose_name = "Intake Configuration"
+        verbose_name_plural = "Intake Configurations"
+
 class Task(models.Model):
     """Model for storing task definitions"""
     task_id = models.CharField(max_length=100, unique=True)

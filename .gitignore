@@ -46,3 +46,7 @@ media/
 **/migrations/*
 !**/migrations/__init__.py
 
+# Database files
+*.sqlite3
+*.db
+db.sqlite3
