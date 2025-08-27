@@ -10,7 +10,7 @@ Rightly is an MVP application that simplifies the complex process of claiming go
 
 ### Phase 1: Intake (קליטת מידע)
 - **Chat-like wizard interface** in Hebrew with RTL support
-- Structured questions about:
+-  Structured questions loaded dynamically from the backend API:
   - Age (גיל)
   - Health fund affiliation (קופת חולים)
   - Functional limitations (מגבלות תפקודיות)
@@ -48,6 +48,7 @@ Rightly is an MVP application that simplifies the complex process of claiming go
 - **Django 5.0** with Python
 - **Django REST Framework** for API endpoints
 - **SQLite** database (development)
+- **JSON file integration** for dynamic question loading
 - **CORS headers** for frontend integration
 
 ## 🚀 Getting Started
@@ -143,7 +144,7 @@ rightly-mvp/
 
 The backend provides the following placeholder endpoints:
 
-- `GET/POST /api/intake/` - Handle intake form data
+- `GET/POST /api/intake/` - Load structured questions from a JSON file
 - `GET/POST /api/actions/` - Manage tasks and actions
 - `GET/POST /api/packages/` - Generate document packages
 - `POST /api/ai/help/` - AI help responses

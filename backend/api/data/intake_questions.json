@@ -1,0 +1,61 @@
+{
+    "greeting": "שלום! אני כאן לעזור לך לקבל את הזכויות שמגיעות לך. בואו נתחיל עם כמה שאלות בסיסיות.",
+    "healthFunds": [
+      "כללית",
+      "מכבי",
+      "מאוחדת",
+      "לאומית"
+    ],
+    "limitationOptions": [
+      "מוגבלות פיזית",
+      "מוגבלות קוגניטיבית",
+      "מוגבלות חושית",
+      "מוגבלות נפשית",
+      "מחלה כרונית",
+      "אחר"
+    ],
+    "questions": [
+      {
+        "field": "age",
+        "type": "number",
+        "question": "מה הגיל שלך?",
+        "placeholder": "",
+        "required": true
+      },
+      {
+        "field": "healthFund",
+        "type": "select",
+        "question": "באיזה קופת חולים אתה מבוטח?",
+        "optionsKey": "healthFunds",
+        "placeholder": "",
+        "required": true
+      },
+      {
+        "field": "functionalLimitations",
+        "type": "multiselect",
+        "question": "האם יש לך מגבלות תפקודיות? (ניתן לבחור מספר אפשרויות)",
+        "optionsKey": "limitationOptions",
+        "required": false
+      },
+      {
+        "field": "additionalNotes",
+        "type": "textarea",
+        "question": "האם יש משהו נוסף שחשוב לך לציין?",
+        "placeholder": "",
+        "required": false
+      }
+    ],
+    "summaryLabels": {
+      "age": "גיל",
+      "healthFund": "קופת חולים",
+      "functionalLimitations": "מגבלות תפקודיות",
+      "additionalNotes": "הערות"
+    },
+    "messages": {
+      "summaryIntro": "סיכום המידע שנאסף:",
+      "confirm": "האם המידע נכון? אם כן, נוכל לעבור לשלב הבא.",
+      "noLimitations": "ללא",
+      "noAdditionalNotes": "ללא הערות נוספות"
+    }
+  }
+  

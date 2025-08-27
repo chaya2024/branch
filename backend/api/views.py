@@ -1,16 +1,26 @@
+import json
+import os
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
-import json
+
+# Get the directory of the current file (which is the 'api' directory)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# The JSON file is inside the 'data' sub-directory
+QUESTIONS_FILE_PATH = os.path.join(BASE_DIR, 'data', 'intake_questions.json')
 
 @csrf_exempt
 @require_http_methods(["GET", "POST"])
 def intake_endpoint(request):
-    """Stub endpoint for intake data processing"""
+    """
+    Handles intake data submission (POST) and returns a JSON response
+    with questions for the frontend (GET).
+    """
     if request.method == 'POST':
         try:
             data = json.loads(request.body)
-            # Stub processing - in real implementation would save to database
+            # Stub processing - in a real implementation, you would save this data to a database.
+            print(f"Received intake data: {data}")
             return JsonResponse({
                 'success': True,
                 'message': 'נתוני הקליטה נשמרו בהצלחה',
@@ -19,38 +29,17 @@ def intake_endpoint(request):
         except json.JSONDecodeError:
             return JsonResponse({'success': False, 'error': 'Invalid JSON'}, status=400)
     
-    # GET request - return sample intake questions/structure
-    return JsonResponse({
-        'questions': [
-            {
-                'id': 'age',
-                'type': 'number',
-                'question': 'מה הגיל שלך?',
-                'required': True
-            },
-            {
-                'id': 'health_fund',
-                'type': 'select',
-                'question': 'באיזה קופת חולים אתה מבוטח?',
-                'options': ['כללית', 'מכבי', 'מאוחדת', 'לאומית'],
-                'required': True
-            },
-            {
-                'id': 'functional_limitations',
-                'type': 'checkbox',
-                'question': 'האם יש לך מגבלות תפקודיות?',
-                'options': [
-                    'מוגבלות פיזית',
-                    'מוגבלות קוגניטיבית', 
-                    'מוגבלות חושית',
-                    'מוגבלות נפשית',
-                    'מחלה כרונית',
-                    'אחר'
-                ],
-                'required': False
-            }
-        ]
-    })
+    # GET request - return questions from the JSON file
+    if request.method == 'GET':
+        try:
+            with open(QUESTIONS_FILE_PATH, 'r', encoding='utf-8') as f:
+                questions_data = json.load(f)
+            return JsonResponse(questions_data, safe=False)
+        except FileNotFoundError:
+            # Better error message for debugging
+            return JsonResponse({'success': False, 'error': f'Questions file not found at {QUESTIONS_FILE_PATH}'}, status=500)
+        except Exception as e:
+            return JsonResponse({'success': False, 'error': str(e)}, status=500)
 
 @csrf_exempt
 @require_http_methods(["GET", "POST"])

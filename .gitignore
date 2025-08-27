@@ -23,3 +23,26 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Django specific
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+db.sqlite3
+db.sqlite3-journal
+
+# Django environment and secrets
+*.env
+*.env.*
+.envrc
+*.secret
+
+# Static and media files
+staticfiles/
+media/
+
+# Migrations
+**/migrations/*
+!**/migrations/__init__.py
+
