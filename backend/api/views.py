@@ -1,6 +1,7 @@
 import json
 import os
 from django.http import JsonResponse
+from .models import NewIntakeConfiguration
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
 
@@ -15,6 +16,9 @@ def intake_endpoint(request):
     """
     Handles intake data submission (POST) and returns a JSON response
     with questions for the frontend (GET).
+    
+    API endpoint to fetch the intake configuration from the database.
+    This view replaces fetching from a static JSON file.
     """
     if request.method == 'POST':
         try:
@@ -28,19 +32,27 @@ def intake_endpoint(request):
             })
         except json.JSONDecodeError:
             return JsonResponse({'success': False, 'error': 'Invalid JSON'}, status=400)
-    
-    # GET request - return questions from the JSON file
-    if request.method == 'GET':
-        try:
-            with open(QUESTIONS_FILE_PATH, 'r', encoding='utf-8') as f:
-                questions_data = json.load(f)
-            return JsonResponse(questions_data, safe=False)
-        except FileNotFoundError:
-            # Better error message for debugging
-            return JsonResponse({'success': False, 'error': f'Questions file not found at {QUESTIONS_FILE_PATH}'}, status=500)
-        except Exception as e:
-            return JsonResponse({'success': False, 'error': str(e)}, status=500)
-
+    # GET request - return intake questions from the database
+    try:
+        # Retrieve the single configuration entry from the database using its key
+        config_instance = NewIntakeConfiguration.objects.get(key='default_config')
+        
+        # Return the JSON data directly from the model field
+        return JsonResponse(config_instance.config_data)
+        
+    except NewIntakeConfiguration.DoesNotExist:
+        # If no configuration is found, return an appropriate error message
+        # This can be useful for debugging and future implementations
+        return JsonResponse(
+            {"error": "Intake configuration not found in the database."}, 
+            status=404
+        )
+    except Exception as e:
+        # Handle any other unexpected errors
+        return JsonResponse(
+            {"error": f"An unexpected error occurred: {e}"},
+            status=500
+        )
 @csrf_exempt
 @require_http_methods(["GET", "POST"])
 def actions_endpoint(request):

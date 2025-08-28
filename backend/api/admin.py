@@ -17,3 +17,10 @@ class UserTaskStatusAdmin(admin.ModelAdmin):
     list_display = ['session_id', 'task_id', 'status', 'completed_at']
     list_filter = ['status', 'completed_at']
     search_fields = ['session_id', 'task_id']
+
+from django.contrib import admin
+from .models import NewIntakeConfiguration
+
+@admin.register(NewIntakeConfiguration)
+class NewIntakeConfigurationAdmin(admin.ModelAdmin):
+    list_display = ('key',)

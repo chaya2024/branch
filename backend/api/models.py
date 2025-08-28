@@ -66,3 +66,14 @@ class UserTaskStatus(models.Model):
     ])
     completed_at = models.DateTimeField(null=True, blank=True)
     uploaded_files = models.JSONField(default=list)
+
+class NewIntakeConfiguration(models.Model):
+    """
+    New model to store the entire intake configuration JSON as a single entry.
+    This model is added to avoid changing existing models.
+    """
+    key = models.CharField(max_length=100, unique=True, default='default_config')
+    config_data = models.JSONField(help_text="The main JSON configuration data for the intake form.")
+
+    def __str__(self):
+        return self.key

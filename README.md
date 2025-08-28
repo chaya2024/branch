@@ -48,7 +48,6 @@ Rightly is an MVP application that simplifies the complex process of claiming go
 - **Django 5.0** with Python
 - **Django REST Framework** for API endpoints
 - **SQLite** database (development)
-- **JSON file integration** for dynamic question loading
 - **CORS headers** for frontend integration
 
 ## 🚀 Getting Started
@@ -103,48 +102,49 @@ Rightly is an MVP application that simplifies the complex process of claiming go
 
 ```
 rightly-mvp/
-├── frontend/                      # React frontend
-│   ├── src/                      # React source code
-│   │   ├── components/           # React components
-│   │   │   ├── ui/              # shadcn/ui components
-│   │   │   ├── IntakePhase.tsx  # Phase 1: Chat wizard
-│   │   │   ├── ActionsPhase.tsx # Phase 2: Task management
-│   │   │   ├── PackagePhase.tsx # Phase 3: Document summary
-│   │   │   ├── Navigation.tsx   # App navigation
-│   │   │   ├── TaskGraph.tsx    # Visual task dependencies
-│   │   │   ├── TaskCard.tsx     # Individual task interface
-│   │   │   └── HelpModal.tsx    # AI help system
-│   │   ├── hooks/               # Custom React hooks
-│   │   ├── lib/                 # Utility functions
-│   │   ├── App.tsx              # Main app component
-│   │   ├── main.tsx            # React entry point
-│   │   └── index.css           # Global styles with RTL support
-│   ├── package.json            # Node.js dependencies
-│   ├── tailwind.config.js      # TailwindCSS configuration
-│   ├── vite.config.ts         # Vite configuration
-│   ├── tsconfig.json          # TypeScript configuration
-│   ├── eslint.config.js       # ESLint configuration
-│   ├── components.json        # shadcn/ui configuration
-│   └── index.html             # HTML entry point
-├── backend/                     # Django backend
-│   ├── rightly_backend/        # Django project settings
-│   ├── api/                    # API application
-│   │   ├── views.py           # API endpoints
-│   │   ├── models.py          # Database models
-│   │   ├── urls.py            # API routing
-│   │   └── admin.py           # Admin interface
-│   ├── manage.py              # Django management
-│   └── requirements.txt       # Python dependencies
-├── tasks.csv                  # Task list for ClickUp import
-├── TODO.md                    # Development task list
-└── README.md                  # This file
+├── frontend/                      # React frontend
+│   ├── src/                      # React source code
+│   │   ├── components/           # React components
+│   │   │   ├── ui/              # shadcn/ui components
+│   │   │   ├── IntakePhase.tsx  # Phase 1: Chat wizard
+│   │   │   ├── ActionsPhase.tsx # Phase 2: Task management
+│   │   │   ├── PackagePhase.tsx # Phase 3: Document summary
+│   │   │   ├── Navigation.tsx   # App navigation
+│   │   │   ├── TaskGraph.tsx    # Visual task dependencies
+│   │   │   ├── TaskCard.tsx     # Individual task interface
+│   │   │   └── HelpModal.tsx    # AI help system
+│   │   ├── hooks/               # Custom React hooks
+│   │   ├── lib/                 # Utility functions
+│   │   ├── App.tsx              # Main app component
+│   │   ├── main.tsx            # React entry point
+│   │   └── index.css           # Global styles with RTL support
+│   ├── package.json            # Node.js dependencies
+│   ├── tailwind.config.js      # TailwindCSS configuration
+│   ├── vite.config.ts         # Vite configuration
+│   ├── tsconfig.json          # TypeScript configuration
+│   ├── eslint.config.js       # ESLint configuration
+│   ├── components.json        # shadcn/ui configuration
+│   └── index.html             # HTML entry point
+├── backend/                     # Django backend
+│   ├── rightly_backend/        # Django project settings
+│   ├── api/                    # API application
+│   │   ├── scripts/           # Custom management scripts
+│   │   │   └── populate_db.py # Script to populate database
+│   │   ├── views.py           # API endpoints
+│   │   ├── models.py          # Database models
+│   │   ├── urls.py            # API routing
+│   │   └── admin.py           # Admin interface
+│   └── requirements.txt       # Python dependencies
+├── tasks.csv                  # Task list for ClickUp import
+├── TODO.md                    # Development task list
+└── README.md                  # This file
 ```
 
 ## 🌐 API Endpoints
 
-The backend provides the following placeholder endpoints:
-
-- `GET/POST /api/intake/` - Load structured questions from a JSON file
+The backend provides the following endpoints:
+- `GET /api/intake/` - Load structured questions from the database (stored as JSON in the `NewIntakeConfiguration` table)
+- `POST /api/intake/` - Save user responses to the intake form
 - `GET/POST /api/actions/` - Manage tasks and actions
 - `GET/POST /api/packages/` - Generate document packages
 - `POST /api/ai/help/` - AI help responses
@@ -191,6 +191,7 @@ python manage.py runserver     # Start Django server
 python manage.py migrate       # Apply database migrations
 python manage.py test          # Run tests
 python manage.py collectstatic # Collect static files
+python api/scripts/populate_db.py  # Populate database with intake configuration
 ```
 
 ### Environment Configuration
