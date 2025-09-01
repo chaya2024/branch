@@ -3,20 +3,36 @@
 # python manage.py makemigrations api
 # python manage.py migrate
 
-# To run this script, from the project's root directory, use:
-# python manage.py runscript populate_db
+# To run this script, from the backend directory, use:
+# python api/scripts/populate_db.py
 
 import os
+import sys
+import django
 import json
+
+# Add the backend directory to the Python path
+backend_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, backend_dir)
+
+# Set up Django environment
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'rightly_backend.settings')
+
+# Add the parent directory to sys.path to find rightly_backend
+parent_dir = os.path.dirname(backend_dir)
+sys.path.insert(0, parent_dir)
+
+django.setup()
+
+# Now we can import Django models
 from api.models import NewIntakeConfiguration
-from django.conf import settings
 
 # Get the absolute path to the current directory (where this script is located).
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Construct the relative path to the questions.json file.
 # We are assuming the file is located in a 'data' directory within the 'api' app.
-QUESTIONS_FILE_PATH = os.path.join(BASE_DIR, 'data', 'intake_questions.json')
+QUESTIONS_FILE_PATH = os.path.join(BASE_DIR, '..', 'data', 'intake_questions.json')
 
 try:
     # Open and load the JSON data from the file

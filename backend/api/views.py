@@ -1,7 +1,7 @@
 import json
 import os
 from django.http import JsonResponse
-from .models import NewIntakeConfiguration
+from .models import NewIntakeConfiguration, IntakeSession
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
 
@@ -25,9 +25,15 @@ def intake_endpoint(request):
             data = json.loads(request.body)
             # Stub processing - in a real implementation, you would save this data to a database.
             print(f"Received intake data: {data}")
+
+            new_session = IntakeSession.objects.create(
+                intake_data=data,
+            )
+            
             return JsonResponse({
                 'success': True,
                 'message': 'נתוני הקליטה נשמרו בהצלחה',
+                'session_id': new_session.id,  # החזרת מזהה הסשן
                 'next_phase': 'actions'
             })
         except json.JSONDecodeError:

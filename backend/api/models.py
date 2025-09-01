@@ -1,13 +1,14 @@
 from django.db import models
+import uuid
 
+def generate_session_id():
+    """Generate a unique session ID"""
+    return str(uuid.uuid4())
 # Placeholder models for future implementation
 class IntakeSession(models.Model):
     """Model for storing intake session data"""
-    session_id = models.CharField(max_length=100, unique=True)
-    age = models.IntegerField(null=True, blank=True)
-    health_fund = models.CharField(max_length=50, blank=True)
-    functional_limitations = models.JSONField(default=list)
-    additional_notes = models.TextField(blank=True)
+    session_id = models.CharField(max_length=100, unique=True, default=generate_session_id)
+    intake_data= models.JSONField(default= dict)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

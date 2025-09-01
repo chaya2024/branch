@@ -3,9 +3,9 @@ from .models import IntakeSession, Task, UserTaskStatus
 
 @admin.register(IntakeSession)
 class IntakeSessionAdmin(admin.ModelAdmin):
-    list_display = ['session_id', 'age', 'health_fund', 'created_at']
-    search_fields = ['session_id', 'health_fund']
-    list_filter = ['health_fund', 'created_at']
+    list_display = ['id', 'created_at', 'intake_data'] 
+    list_filter = ['created_at']  # אפשר לסנן לפי תאריך יצירה
+    search_fields = []  # אפשר להוסיף חיפוש לפי id אם תרצי
 
 @admin.register(Task) 
 class TaskAdmin(admin.ModelAdmin):

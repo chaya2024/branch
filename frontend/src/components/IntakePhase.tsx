@@ -103,10 +103,13 @@ export function IntakePhase({ data, onDataUpdate, onComplete }: IntakePhaseProps
   useEffect(() => {
     if (!loading && serverData && messages.length === 1) {
       setTimeout(() => {
-        setMessages(prev => [...prev, {
-          type: 'question',
-          content: serverData.questions[0].question
-        }]);
+        setMessages((prev: ChatMessage[]) => [
+          ...prev,
+          {
+            type: 'question',
+            content: serverData.questions[0].question
+          }
+        ]);
       }, 500);
     }
   }, [loading, serverData, messages]);
@@ -177,44 +180,50 @@ export function IntakePhase({ data, onDataUpdate, onComplete }: IntakePhaseProps
 
     if (currentStep < serverData.questions.length - 1) {
       setTimeout(() => {
-        setMessages(prev => [...prev, {
-          type: 'question',
-          content: serverData.questions[currentStep + 1].question
-        }]);
-        setCurrentStep(currentStep + 1);
+        setMessages((prev: ChatMessage[]) => [
+          ...prev,
+          {
+            type: 'question',
+            content: serverData.questions[currentStep + 1].question
+          }
+        ]);
+        setCurrentStep((prevStep: number) => prevStep + 1);
       }, 500);
     } else {
       // הגענו לסיכום - מעדכנים את currentStep כדי שלא נחזור לכאן שוב
       setCurrentStep(serverData.questions.length);
       setTimeout(() => {
-        setMessages(prev => [...prev, {
-          type: 'question',
-          content: (
-            <div className="space-y-4 text-right">
-              <p className="font-semibold">{serverData.messages.summaryIntro || 'סיכום הנתונים:'}</p>
-              <div className="bg-gray-50 p-4 rounded-lg space-y-2">
-                {serverData.questions.map(question => {
-                  const fieldValue = data[question.field];
-                  const label = serverData.summaryLabels[question.field] || question.field;
-                  
-                  let displayValue = '';
-                  if (Array.isArray(fieldValue)) {
-                    displayValue = fieldValue.length > 0 ? fieldValue.join(', ') : (serverData.messages.noLimitations || 'אין');
-                  } else {
-                    displayValue = fieldValue || (serverData.messages.noAdditionalNotes || 'אין');
-                  }
-                  
-                  return (
-                    <p key={question.field}>
-                      <strong>{label}:</strong> {displayValue}
-                    </p>
-                  );
-                })}
+        setMessages((prev: ChatMessage[]) => [
+          ...prev,
+          {
+            type: 'question',
+            content: (
+              <div className="space-y-4 text-right">
+                <p className="font-semibold">{serverData.messages.summaryIntro || 'סיכום הנתונים:'}</p>
+                <div className="bg-gray-50 p-4 rounded-lg space-y-2">
+                  {serverData.questions.map((question: Question) => {
+                    const fieldValue = data[question.field];
+                    const label = serverData.summaryLabels[question.field] || question.field;
+
+                    let displayValue = '';
+                    if (Array.isArray(fieldValue)) {
+                      displayValue = fieldValue.length > 0 ? fieldValue.join(', ') : (serverData.messages.noLimitations || 'אין');
+                    } else {
+                      displayValue = fieldValue || (serverData.messages.noAdditionalNotes || 'אין');
+                    }
+
+                    return (
+                      <p key={question.field}>
+                        <strong>{label}:</strong> {displayValue}
+                      </p>
+                    );
+                  })}
+                </div>
+                <p>{serverData.messages.confirm || 'האם הנתונים נכונים?'}</p>
               </div>
-              <p>{serverData.messages.confirm || 'האם הנתונים נכונים?'}</p>
-            </div>
-          )
-        }]);
+            )
+          }
+        ]);
       }, 500);
     }
   };
@@ -238,6 +247,31 @@ export function IntakePhase({ data, onDataUpdate, onComplete }: IntakePhaseProps
     return true;
   };
   
+  // פונקציה לשליחת בקשת POST לשרת
+  const handleSubmit = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await fetch('/api/intake/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      });
+      const result = await response.json();
+      if (result.success) {
+        localStorage.setItem('session_id', result.session_id);
+        onComplete(); // עבור לשלב הבא במקרה של הצלחה
+      } else {
+        setError(result.error || 'שגיאה בשליחת הנתונים');
+      }
+    } catch (e) {
+      setError('שגיאת רשת');
+    }
+    setLoading(false);
+  };
+
   if (loading) {
     return <div className="p-4 text-center">טוען...</div>;
   }
@@ -380,10 +414,11 @@ export function IntakePhase({ data, onDataUpdate, onComplete }: IntakePhaseProps
               </div>
             ) : (
               <Button
-                onClick={onComplete}
+                onClick={handleSubmit}
+                disabled={loading}
                 className="bg-green-600 hover:bg-green-700 w-full"
               >
-                עבור לשלב הבא
+                {loading ? 'שולח...' : 'עבור לשלב הבא'}
               </Button>
             )}
           </div>
@@ -392,3 +427,4 @@ export function IntakePhase({ data, onDataUpdate, onComplete }: IntakePhaseProps
     </div>
   );
 }
+
